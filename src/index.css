@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root {
+  --text: #b9b6c7;
+  --text-h: #fffaf4;
+  --bg: #09070d;
+  --surface: rgba(25, 20, 32, 0.72);
+  --surface-solid: #17131d;
+  --border: rgba(255, 255, 255, 0.1);
+  --code-bg: #211a29;
+  --accent: #ffb547;
+  --accent-2: #ff4d8d;
+  --accent-bg: rgba(255, 181, 71, 0.1);
+  --accent-border: rgba(255, 181, 71, 0.35);
+  --social-bg: rgba(255, 255, 255, 0.045);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --heading: 'Playfair Display', Georgia, serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 77, 141, 0.14), transparent 28rem),
+    radial-gradient(circle at 88% 22%, rgba(255, 181, 71, 0.12), transparent 32rem),
+    linear-gradient(145deg, #07060a 0%, #100b15 48%, #08070b 100%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+nav {
+  position: sticky;
+  top: 18px;
+  z-index: 50;
+  display: flex;
+  width: fit-content;
+  margin: 18px auto 0;
+  padding: 7px;
+  gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(15, 12, 19, 0.78);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(20px);
+}
+
+nav a {
+  padding: 10px 19px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+nav a:hover {
+  color: #130d14;
+  background: linear-gradient(135deg, var(--accent), #ffd992);
+  transform: translateY(-1px);
+}
+
+h1,
+h2 {
+  color: var(--text-h);
+  font-family: var(--heading);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3.3rem, 9vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+}
+
+h2 {
+  font-size: 1.7rem;
+}
+
+p {
+  line-height: 1.65;
+}
+
+/* Home page */
+#root > div:has(> select) {
+  width: min(1180px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 90px 0 72px;
+  text-align: center;
+}
+
+#root > div:has(> select) > h1 {
+  position: relative;
+  margin-bottom: 38px;
+  background: linear-gradient(120deg, #fffaf4 18%, #ffd58c 54%, #ff77aa 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 18px 70px rgba(255, 112, 157, 0.18);
+}
+
+#root > div:has(> select) > h1::after {
+  content: 'DISCOVER YOUR NEXT FAVORITE DRINK';
+  display: block;
+  margin-top: 22px;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-shadow: none;
+}
+
+#root > div:has(> select) > select {
+  width: min(480px, 100%);
+  margin: 0 auto 48px;
+  padding: 16px 52px 16px 20px;
+  border: 1px solid var(--accent-border);
+  border-radius: 14px;
+  outline: none;
+  color: var(--text-h);
+  background-color: #18121e;
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.32), 0 0 0 4px rgba(255, 181, 71, 0.04);
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+#root > div:has(> select) > select:hover,
+#root > div:has(> select) > select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.38), 0 0 0 4px rgba(255, 181, 71, 0.1);
+  transform: translateY(-2px);
+}
+
+#root > div:has(> select) > select option {
+  color: white;
+  background: #18121e;
+}
+
+#root > div:has(> select) > p {
+  width: fit-content;
+  margin: 0 auto 18px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+#root > div:has(> select) > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  text-align: left;
+}
+
+#root > div:has(> select) > div > div {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(35, 27, 43, 0.92), rgba(17, 13, 22, 0.92));
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+#root > div:has(> select) > div > div:hover {
+  border-color: rgba(255, 181, 71, 0.38);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42), 0 0 45px rgba(255, 77, 141, 0.08);
+  transform: translateY(-7px);
+}
+
+#root > div:has(> select) > div > div > img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border-radius: 15px;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.04);
+  transition: filter 220ms ease, transform 400ms ease;
+}
+
+#root > div:has(> select) > div > div:hover > img {
+  filter: saturate(1.12) contrast(1.04);
+  transform: scale(1.015);
+}
+
+#root > div:has(> select) > div > div > p:first-of-type {
+  min-height: 54px;
+  margin: 18px 6px 4px;
+  color: var(--text-h);
+  font-family: var(--heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#root > div:has(> select) > div > div > p:nth-of-type(2) {
+  margin: 0 6px 16px;
+  color: #7f788a;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+#root > div:has(> select) button {
+  width: calc(100% - 12px);
+  margin: 0 6px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 11px;
+  color: #160f12;
+  background: linear-gradient(135deg, var(--accent), #ffd789);
+  box-shadow: 0 10px 28px rgba(255, 181, 71, 0.18);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+#root > div:has(> select) button:hover {
+  box-shadow: 0 14px 34px rgba(255, 181, 71, 0.3);
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+#root > div:has(> select) button:active {
+  transform: translateY(0);
+}
+
+#root > div:has(> select) > div > div > div {
+  margin: 18px 6px 2px;
+  padding: 17px;
+  border: 1px solid rgba(255, 181, 71, 0.18);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.035);
+  animation: details-in 220ms ease-out;
+}
+
+#root > div:has(> select) > div > div > div h2 {
+  display: none;
+}
+
+#root > div:has(> select) > div > div > div p {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+}
+
+#root > div:has(> select) > div > div > div p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes details-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* History page */
+#root > div:has(table) {
+  width: min(920px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 90px 0 72px;
+}
+
+#root > div:has(table) h1 {
+  margin-bottom: 42px;
+  text-align: center;
+  background: linear-gradient(120deg, #fffaf4, #ffd080);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+table {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-spacing: 0;
+  border-radius: 18px;
+  background: rgba(22, 17, 28, 0.72);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+th,
+td {
+  padding: 18px 22px;
+  text-align: left;
+}
+
+th {
+  color: var(--accent);
+  background: rgba(255, 181, 71, 0.07);
+  font-size: 0.76rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+td {
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+tbody tr {
+  transition: background 160ms ease;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+td:last-child {
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+#root > div:has(table) > button {
+  display: block;
+  margin: 24px auto 0;
+  padding: 11px 20px;
+  border: 1px solid rgba(255, 77, 141, 0.38);
+  border-radius: 999px;
+  color: #ff82af;
+  background: rgba(255, 77, 141, 0.08);
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+#root > div:has(table) > button:hover {
+  color: white;
+  background: rgba(255, 77, 141, 0.22);
+  transform: translateY(-2px);
+}
+
+/* Shared accessibility */
+:focus-visible {
+  outline: 3px solid rgba(255, 181, 71, 0.7);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  #root > div:has(> select) > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  nav {
+    top: 10px;
+    width: calc(100% - 24px);
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  nav a {
+    flex: 1;
+    padding-inline: 10px;
+    text-align: center;
+  }
+
+  #root > div:has(> select),
+  #root > div:has(table) {
+    width: min(100% - 24px, 1180px);
+    padding-top: 64px;
+  }
+
+  #root > div:has(> select) > div {
+    grid-template-columns: 1fr;
+  }
+
+  #root > div:has(> select) > div > div > img {
+    height: min(94vw, 390px);
+  }
+
+  table {
+    font-size: 0.82rem;
+  }
+
+  th,
+  td {
+    padding: 13px 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
